@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — a daily task list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="masthead">
+      <div class="masthead-row">
+        <h1>Ledger</h1>
+        <span class="date" id="today"></span>
+      </div>
+      <p class="tagline">One line per task. Cross it off when it's done.</p>
+    </header>
+
+    <form class="entry-form" id="entryForm">
+      <span class="entry-index" id="nextIndex">01</span>
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Write a task and press enter…"
+        autocomplete="off"
+        maxlength="80"
+      />
+      <button type="submit" aria-label="Add task">Add</button>
+    </form>
+
+    <section class="ledger" aria-live="polite">
+      <ol id="taskList" class="task-list"></ol>
+      <p class="empty-state" id="emptyState">Nothing on the books yet. Add your first line above.</p>
+    </section>
+
+    <footer class="tally">
+      <span id="tallyText">0 open · 0 done</span>
+      <button id="clearDone" class="ghost-btn">Clear completed</button>
+    </footer>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
